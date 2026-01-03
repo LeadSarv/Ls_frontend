@@ -2,6 +2,25 @@
 import React from 'react';
 import { AdminPanelSection, Lead, User, NewUserData, NewSourceData, Project, NewProjectData, Source, Budget, NewBudgetData, ClientProfile, NewClientProfileData, UnitType, NewUnitTypeData, LocationSetting, NewLocationSettingData, LivingPlace, NewLivingPlaceData, Template, NewTemplateData, LeadStatusType, SiteVisitStatusType, TaskPriorityType, BookingStatusType, AgreementStatusType, PossessionStatusType, InventoryStatusType, ProjectTypeType, ProjectStatusType, NewLeadStatusTypeData, NewSiteVisitStatusTypeData, NewTaskPriorityTypeData, NewBookingStatusTypeData, NewAgreementStatusTypeData, NewPossessionStatusTypeData, NewInventoryStatusTypeData, NewProjectTypeTypeData, NewProjectStatusTypeData, UserRoleSetting, NewUserRoleSettingData, UserDesignation, NewUserDesignationData, CompanyProfile, PaymentPlan, FinancialSettings, ApplicationSettings } from '../../types';
 import { ADMIN_PANEL_SECTIONS } from '../../constants';
+import {
+  leadStatusApi,
+  channelSourceApi,
+  sourceNameApi,
+  taskPriorityApi,
+  siteVisitStatusApi,
+  budgetApi,
+  clientProfileApi,
+  preferredLocationApi,
+  currentLivingPlaceApi,
+  projectTypeApi,
+  projectStatusApi,
+  unitTypeApi,
+  inventoryStatusApi,
+  bookingStatusApi,
+  agreementStatusApi,
+  possessionStatusApi,
+  paymentPlanApi,
+} from '../../lib/masterDataApi.ts';
 import AdminSidebar from './AdminSidebar';
 import AdminLeadManagement from './AdminLeadManagement';
 import AdminUserManagement from './AdminUserManagement';
@@ -273,15 +292,15 @@ const AdminPanel: React.FC<AdminPanelProps> = (props) => {
                 case 'unit-types': return <AdminGenericSettingManagement title="Unit Type Management" itemNoun="Unit Type" items={props.unitTypes} onUpdateItems={props.onUpdateUnitTypes} onAddItem={props.onAddUnitType} />;
                 case 'locations': return <AdminGenericSettingManagement title="Preferred Location Management" itemNoun="Location" items={props.locationSettings} onUpdateItems={props.onUpdateLocationSettings} onAddItem={props.onAddLocationSetting} />;
                 case 'living-places': return <AdminGenericSettingManagement title="Current Living Place Management" itemNoun="Living Place" items={props.livingPlaces} onUpdateItems={props.onUpdateLivingPlaces} onAddItem={props.onAddLivingPlace} />;
-                case 'lead-statuses': return <AdminGenericSettingManagement title="Lead Status Management" itemNoun="Lead Status" items={props.leadStatusTypes} onUpdateItems={props.onUpdateLeadStatusTypes} onAddItem={props.onAddLeadStatusType} />;
-                case 'site-visit-statuses': return <AdminGenericSettingManagement title="Site Visit Status Management" itemNoun="Site Visit Status" items={props.siteVisitStatusTypes} onUpdateItems={props.onUpdateSiteVisitStatusTypes} onAddItem={props.onAddSiteVisitStatusType} />;
-                case 'task-priorities': return <AdminGenericSettingManagement title="Task Priority Management" itemNoun="Task Priority" items={props.taskPriorityTypes} onUpdateItems={props.onUpdateTaskPriorityTypes} onAddItem={props.onAddTaskPriorityType} />;
-                case 'booking-statuses': return <AdminGenericSettingManagement title="Booking Status Management" itemNoun="Booking Status" items={props.bookingStatusTypes} onUpdateItems={props.onUpdateBookingStatusTypes} onAddItem={props.onAddBookingStatusType} />;
-                case 'agreement-statuses': return <AdminGenericSettingManagement title="Agreement Status Management" itemNoun="Agreement Status" items={props.agreementStatusTypes} onUpdateItems={props.onUpdateAgreementStatusTypes} onAddItem={props.onAddAgreementStatusType} />;
-                case 'possession-statuses': return <AdminGenericSettingManagement title="Possession Status Management" itemNoun="Possession Status" items={props.possessionStatusTypes} onUpdateItems={props.onUpdatePossessionStatusTypes} onAddItem={props.onAddPossessionStatusType} />;
-                case 'inventory-statuses': return <AdminGenericSettingManagement title="Inventory Status Management" itemNoun="Inventory Status" items={props.inventoryStatusTypes} onUpdateItems={props.onUpdateInventoryStatusTypes} onAddItem={props.onAddInventoryStatusType} />;
-                case 'project-types': return <AdminGenericSettingManagement title="Project Type Management" itemNoun="Project Type" items={props.projectTypeTypes} onUpdateItems={props.onUpdateProjectTypeTypes} onAddItem={props.onAddProjectTypeType} />;
-                case 'project-statuses': return <AdminGenericSettingManagement title="Project Status Management" itemNoun="Project Status" items={props.projectStatusTypes} onUpdateItems={props.onUpdateProjectStatusTypes} onAddItem={props.onAddProjectStatusType} />;
+                case 'lead-statuses': return <AdminGenericSettingManagement title="Lead Status Management" itemNoun="Lead Status" items={props.leadStatusTypes} onUpdateItems={props.onUpdateLeadStatusTypes} onAddItem={props.onAddLeadStatusType} api={leadStatusApi} apiFieldMapping={{ id: 'id', name: 'leadStatuse', description: 'leadDesc', status: 'status' }} />;
+                case 'site-visit-statuses': return <AdminGenericSettingManagement title="Site Visit Status Management" itemNoun="Site Visit Status" items={props.siteVisitStatusTypes} onUpdateItems={props.onUpdateSiteVisitStatusTypes} onAddItem={props.onAddSiteVisitStatusType} api={siteVisitStatusApi} apiFieldMapping={{ id: 'id', name: 'siteVisitStatus', status: 'status' }} />;
+                case 'task-priorities': return <AdminGenericSettingManagement title="Task Priority Management" itemNoun="Task Priority" items={props.taskPriorityTypes} onUpdateItems={props.onUpdateTaskPriorityTypes} onAddItem={props.onAddTaskPriorityType} api={taskPriorityApi} apiFieldMapping={{ id: 'id', name: 'taskPriority', status: 'status' }} />;
+                case 'booking-statuses': return <AdminGenericSettingManagement title="Booking Status Management" itemNoun="Booking Status" items={props.bookingStatusTypes} onUpdateItems={props.onUpdateBookingStatusTypes} onAddItem={props.onAddBookingStatusType} api={bookingStatusApi} apiFieldMapping={{ id: 'id', name: 'bookingStatus', description: 'desc', status: 'status' }} />;
+                case 'agreement-statuses': return <AdminGenericSettingManagement title="Agreement Status Management" itemNoun="Agreement Status" items={props.agreementStatusTypes} onUpdateItems={props.onUpdateAgreementStatusTypes} onAddItem={props.onAddAgreementStatusType} api={agreementStatusApi} apiFieldMapping={{ id: 'id', name: 'bookingAgreementStatus', description: 'desc', status: 'status' }} />;
+                case 'possession-statuses': return <AdminGenericSettingManagement title="Possession Status Management" itemNoun="Possession Status" items={props.possessionStatusTypes} onUpdateItems={props.onUpdatePossessionStatusTypes} onAddItem={props.onAddPossessionStatusType} api={possessionStatusApi} apiFieldMapping={{ id: 'id', name: 'possessionStatus', description: 'desc', status: 'status' }} />;
+                case 'inventory-statuses': return <AdminGenericSettingManagement title="Inventory Status Management" itemNoun="Inventory Status" items={props.inventoryStatusTypes} onUpdateItems={props.onUpdateInventoryStatusTypes} onAddItem={props.onAddInventoryStatusType} api={inventoryStatusApi} apiFieldMapping={{ id: 'id', name: 'inventoryStatus', status: 'status' }} />;
+                case 'project-types': return <AdminGenericSettingManagement title="Project Type Management" itemNoun="Project Type" items={props.projectTypeTypes} onUpdateItems={props.onUpdateProjectTypeTypes} onAddItem={props.onAddProjectTypeType} api={projectTypeApi} apiFieldMapping={{ id: 'id', name: 'projectType', status: 'status' }} />;
+                case 'project-statuses': return <AdminGenericSettingManagement title="Project Status Management" itemNoun="Project Status" items={props.projectStatusTypes} onUpdateItems={props.onUpdateProjectStatusTypes} onAddItem={props.onAddProjectStatusType} api={projectStatusApi} apiFieldMapping={{ id: 'id', name: 'projectStatus', status: 'status' }} />;
                 case 'user-roles': return <AdminGenericSettingManagement title="User Roles & Permissions" itemNoun="User Role" items={props.userRoleSettings} onUpdateItems={props.onUpdateUserRoleSettings} onAddItem={props.onAddUserRoleSetting} onUpdateMenuAccess={props.onUpdateUserRoleMenuAccess} />;
                 case 'user-designations': return <AdminGenericSettingManagement title="User Designations" itemNoun="Designation" items={props.userDesignations} onUpdateItems={props.onUpdateUserDesignations} onAddItem={props.onAddUserDesignation} />;
                 case 'company-profile': return <AdminCompanyProfile profile={props.companyProfile} onUpdateProfile={props.onUpdateCompanyProfile} />;

@@ -22,11 +22,11 @@ const AdminProjectManagement: React.FC<AdminProjectManagementProps> = ({
   const [showNewProjectModal, setShowNewProjectModal] = React.useState(false);
   const [selectedProjectId, setSelectedProjectId] = React.useState<string | null>(null);
 
-  const selectedProject = React.useMemo(() => 
-    projects.find(p => p.id === selectedProjectId), 
+  const selectedProject = React.useMemo(() =>
+    projects.find(p => p.id === selectedProjectId),
     [projects, selectedProjectId]
   );
-  
+
   const handleUpdateProject = (updatedProject: Project) => {
     const updatedProjects = projects.map(p => p.id === updatedProject.id ? updatedProject : p);
     onUpdateProjects(updatedProjects);
@@ -70,8 +70,19 @@ const AdminProjectManagement: React.FC<AdminProjectManagementProps> = ({
       </div>
 
       <div className="flex-1 overflow-y-auto pr-2">
-        {projects.length === 0 ? (
-          <p className="text-[var(--text-secondary)] text-center mt-8">No projects registered yet.</p>
+        {loading ? (
+          <div className="text-center mt-8">
+            <p className="text-[var(--text-secondary)]">Loading projects...</p>
+          </div>
+        ) : projects.length === 0 ? (
+          <div className="text-center mt-8">
+            <p className="text-[var(--text-secondary)]">No projects registered yet.</p>
+            {apiProjects.length > 0 && (
+              <p className="text-[var(--text-secondary)] text-sm mt-2">
+                ({apiProjects.length} projects found in API)
+              </p>
+            )}
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project) => (

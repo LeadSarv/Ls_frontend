@@ -59,28 +59,17 @@ export const authenticatedFetch = async (
   });
 };
 
-// Login API
-export const loginAPI = async (username: string, password: string) => {
-  const response = await fetch(`${API_BASE_URL}/auth/login`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ username, password }),
-  });
-
-  return response.json();
-};
-
-// Example: Get protected data
-export const getProtectedData = async (endpoint: string) => {
-  const response = await authenticatedFetch(endpoint, {
-    method: 'GET',
-  });
+// Generic function to handle API responses
+export const handleApiResponse = async (response: Response) => {
+  const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(`API request failed: ${response.statusText}`);
+    throw new Error(data.message || data.error || 'API request failed');
   }
 
-  return response.json();
+  if (data.success === false) {
+    throw new Error(data.message || 'API request failed');
+  }
+
+  return data.data || data;
 };
